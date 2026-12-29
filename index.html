@@ -3,8 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>darul_muttaqien – Smart Digital Solution</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>darul_muttaqien — Smart Digital Solution</title>
+  <meta name="description" content="Katalog cetak buku Islami, buku digital, jasa desain, dan pembuatan aplikasi digital dari darul_muttaqien — Smart Digital Solution." />
+  <meta name="theme-color" content="#064E3B" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="darul_muttaqien — Smart Digital Solution" />
+  <meta property="og:description" content="Cetak buku Islami, produk digital, desain custom, dan pembuatan aplikasi digital terhubung database real-time." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 8C34 24 20 35 20 56C20 75 33 88 50 88C67 88 80 75 80 56C80 35 66 24 50 8Z' stroke='%23064E3B' stroke-width='5' fill='%23F8FAFC'/%3E%3Cpath d='M50 18C42 28 35 34 35 44H65C65 34 58 28 50 18Z' fill='%23C9A24D'/%3E%3Cpath d='M26 49L50 55L74 49V76L50 82L26 76V49Z' fill='%23064E3B'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --primary: #064E3B;
@@ -31,6 +39,20 @@
       line-height: 1.6;
     }
 
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Honeypot tersembunyi untuk anti-spam */
+    .hp-field {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
     /* Navbar */
     header {
       background: rgba(255, 255, 255, 0.95);
@@ -54,12 +76,13 @@
       align-items: center;
       gap: 12px;
       text-decoration: none;
+      min-width: 0;
     }
     .brand-logo { width: 44px; height: 44px; flex-shrink: 0; }
     .brand h1 { font-size: 1.15rem; font-weight: 800; color: var(--primary); line-height: 1.1; }
     .brand h1 span { color: var(--accent); }
     .brand p { font-size: 0.72rem; font-weight: 600; color: var(--muted); }
-    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .btn-nav {
       background: var(--primary);
       color: #fff;
@@ -71,6 +94,7 @@
       border: none;
       cursor: pointer;
       transition: 0.2s;
+      white-space: nowrap;
     }
     .btn-nav:hover { background: var(--primary-hover); }
     .btn-admin {
@@ -83,8 +107,10 @@
       font-weight: 700;
       cursor: pointer;
       transition: 0.2s;
+      white-space: nowrap;
     }
     .btn-admin:hover { background: #D1FAE5; }
+    .btn-nav:disabled, .btn-admin:disabled { opacity: 0.6; cursor: not-allowed; }
 
     /* Hero */
     .hero {
@@ -96,7 +122,7 @@
       background: linear-gradient(135deg, #064E3B 0%, #0A6B52 60%, #04382A 100%);
       color: #fff;
       border-radius: 24px;
-      padding: clamp(32px, 5vw, 56px);
+      padding: clamp(28px, 5vw, 56px);
       display: grid;
       grid-template-columns: 1.2fr 0.8fr;
       gap: 28px;
@@ -118,7 +144,7 @@
       font-weight: 700;
       margin-bottom: 14px;
     }
-    .hero h2 { font-size: clamp(1.6rem, 3.2vw, 2.5rem); font-weight: 800; line-height: 1.2; margin-bottom: 12px; }
+    .hero h2 { font-size: clamp(1.5rem, 3.2vw, 2.5rem); font-weight: 800; line-height: 1.2; margin-bottom: 12px; }
     .hero p { color: #D1FAE5; font-size: 0.96rem; margin-bottom: 24px; max-width: 560px; }
     .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
     .btn-gold {
@@ -150,10 +176,17 @@
       display: grid;
       gap: 14px;
     }
-    .stat-row { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.12); padding-bottom: 10px; }
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      padding-bottom: 10px;
+    }
     .stat-row:last-child { border-bottom: none; padding-bottom: 0; }
     .stat-row span { font-size: 0.84rem; color: #D1FAE5; }
-    .stat-row strong { font-size: 1rem; color: #FDE68A; }
+    .stat-row strong { font-size: 0.96rem; color: #FDE68A; text-align: right; }
 
     /* Container */
     .container { max-width: 1180px; margin: 0 auto; padding: 36px 20px; }
@@ -163,20 +196,72 @@
       align-items: flex-end;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
     .sec-head h3 { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
     .sec-head p { font-size: 0.9rem; color: var(--muted); }
     .sync-badge {
       font-size: 0.78rem;
       font-weight: 700;
-      padding: 6px 12px;
+      padding: 7px 14px;
       border-radius: 999px;
       background: var(--primary-soft);
       color: var(--primary);
       border: 1px solid #A7F3D0;
       cursor: pointer;
     }
+    .sync-badge:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* Notice Banner Offline */
+    .offline-banner {
+      display: none;
+      background: #FFFBEB;
+      border: 1px solid var(--accent);
+      color: #92400E;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    /* Filter & Search Katalog */
+    .catalog-tools {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .pill-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .search-input {
+      width: 100%;
+      max-width: 280px;
+      padding: 9px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      background: var(--surface);
+    }
+    .search-input:focus { border-color: var(--primary); }
 
     /* Catalog Grid */
     .catalog-grid {
@@ -210,7 +295,7 @@
     }
     .tag.app { background: var(--accent-soft); color: #92400E; }
     .card h4 { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: 6px; word-break: break-word; }
-    .card .desc { font-size: 0.85rem; color: var(--muted); margin-bottom: 16px; }
+    .card .desc { font-size: 0.84rem; color: var(--muted); margin-bottom: 16px; }
     .card-foot {
       display: flex;
       align-items: center;
@@ -236,7 +321,7 @@
     /* Payment Cards */
     .pay-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 16px;
       margin-bottom: 40px;
     }
@@ -251,7 +336,7 @@
       gap: 12px;
     }
     .pay-card span { font-size: 0.75rem; font-weight: 800; color: var(--muted); letter-spacing: 0.5px; text-transform: uppercase; }
-    .pay-card strong { display: block; font-size: 1.2rem; color: var(--primary); margin-top: 2px; }
+    .pay-card strong { display: block; font-size: 1.2rem; color: var(--primary); margin-top: 2px; word-break: break-all; }
     .btn-copy {
       background: var(--accent-soft);
       color: #92400E;
@@ -261,6 +346,8 @@
       font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     /* Order Form */
@@ -281,12 +368,14 @@
       background: var(--bg);
       color: var(--muted);
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       cursor: pointer;
+      transition: 0.15s;
     }
     .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .form-group { margin-bottom: 16px; }
     .form-group label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+    .form-hint { display: block; font-size: 0.76rem; color: var(--muted); margin-top: 4px; font-weight: 500; }
     .form-control {
       width: 100%;
       padding: 11px 14px;
@@ -295,7 +384,7 @@
       font-family: inherit;
       font-size: 0.94rem;
       background: #F8FAFC;
-      outline: none;
+      color: var(--text);
     }
     .form-control:focus { border-color: var(--primary); background: #fff; }
     .form-row { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; }
@@ -308,6 +397,7 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 16px;
+      gap: 10px;
     }
     .total-bar strong { font-size: 1.3rem; color: var(--primary); }
     .upload-area {
@@ -323,7 +413,18 @@
       color: #92400E;
     }
     .upload-area input { display: none; }
-    .preview-img { max-width: 100%; max-height: 200px; border-radius: 10px; margin-top: 10px; display: none; }
+    .preview-img { max-width: 100%; max-height: 220px; border-radius: 10px; margin-top: 10px; display: none; }
+    .file-actions { display: none; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; }
+    .file-actions small { color: var(--muted); font-size: 0.78rem; }
+    .btn-link-danger {
+      background: none;
+      border: none;
+      color: var(--danger);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+    }
     .wa-notice {
       display: none;
       background: #FFFBEB;
@@ -345,6 +446,7 @@
       border: none;
       cursor: pointer;
     }
+    .btn-submit:hover { background: var(--primary-hover); }
     .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
     .alert {
       margin-top: 14px;
@@ -357,6 +459,42 @@
     .alert.ok { background: #ECFDF5; color: #065F46; border: 1px solid #10B981; }
     .alert.err { background: #FEF2F2; color: #991B1B; border: 1px solid #EF4444; }
 
+    /* Kotak Sukses + Tombol Konfirmasi WhatsApp Eksplisit */
+    .success-box {
+      display: none;
+      background: #ECFDF5;
+      border: 1.5px solid #10B981;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .success-box h4 { color: #065F46; font-size: 1.1rem; margin-bottom: 6px; }
+    .success-box p { font-size: 0.88rem; color: #064E3B; margin-bottom: 12px; }
+    .success-meta {
+      background: #fff;
+      border: 1px solid #A7F3D0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+      display: grid;
+      gap: 4px;
+    }
+    .success-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn-wa-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #16A34A;
+      color: #fff;
+      text-decoration: none;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+    .btn-wa-cta:hover { background: #15803D; }
+
     /* Admin Panel */
     .admin-panel {
       background: var(--surface);
@@ -367,9 +505,29 @@
       box-shadow: var(--shadow);
     }
     .admin-panel[hidden] { display: none; }
-    .admin-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+    .admin-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .admin-tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+    .admin-pane[hidden] { display: none; }
     .admin-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 20px; }
-    .admin-list { display: grid; gap: 10px; max-height: 460px; overflow-y: auto; }
+    .edit-banner {
+      display: none;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: #92400E;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .admin-list { display: grid; gap: 10px; max-height: 480px; overflow-y: auto; }
     .admin-item {
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -380,7 +538,7 @@
       gap: 10px;
       background: #F8FAFC;
     }
-    .admin-item strong { font-size: 0.9rem; display: block; }
+    .admin-item strong { font-size: 0.9rem; display: block; word-break: break-word; }
     .admin-item small { color: var(--muted); font-size: 0.78rem; }
     .item-btns { display: flex; gap: 6px; flex-shrink: 0; }
     .item-btns button {
@@ -392,9 +550,41 @@
       font-weight: 700;
       cursor: pointer;
     }
+    .item-btns button:disabled { opacity: 0.5; cursor: not-allowed; }
     .item-btns .del { color: var(--danger); border-color: #FECACA; }
 
-    /* Modal PIN 6 Angka */
+    /* Admin Order Cards */
+    .orders-toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+    .orders-toolbar select { max-width: 240px; }
+    .order-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: #F8FAFC;
+      display: grid;
+      gap: 8px;
+    }
+    .order-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .order-card-meta { font-size: 0.82rem; color: var(--text); display: grid; gap: 2px; }
+    .order-card-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .order-card-actions select { padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border); font-size: 0.82rem; background: #fff; }
+    .badge-status {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* Modal PIN */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -412,7 +602,7 @@
       border-radius: 20px;
       padding: 28px 24px;
       width: 100%;
-      max-width: 360px;
+      max-width: 370px;
       text-align: center;
       box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
     }
@@ -421,14 +611,13 @@
     .pin-input {
       width: 100%;
       text-align: center;
-      font-size: 1.6rem;
-      letter-spacing: 0.55em;
+      font-size: 1.35rem;
+      letter-spacing: 0.22em;
       font-weight: 800;
       padding: 12px;
       border: 2px solid var(--border);
       border-radius: 12px;
-      margin-bottom: 14px;
-      outline: none;
+      margin-bottom: 12px;
       color: var(--primary);
     }
     .pin-input:focus { border-color: var(--primary); }
@@ -436,19 +625,46 @@
 
     footer {
       text-align: center;
-      padding: 24px 20px;
+      padding: 26px 20px;
       color: var(--muted);
       font-size: 0.82rem;
       border-top: 1px solid var(--border);
       background: #fff;
       margin-top: 30px;
+      display: grid;
+      gap: 8px;
+      justify-items: center;
     }
+    .footer-admin-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .footer-admin-btn:hover { color: var(--primary); }
 
     @media (max-width: 768px) {
       .hero-card { grid-template-columns: 1fr; }
       .admin-grid { grid-template-columns: 1fr; }
       .tabs { grid-template-columns: 1fr; }
       .form-row { grid-template-columns: 1fr; }
+      .search-input { max-width: 100%; }
+    }
+
+    @media (max-width: 480px) {
+      .nav-wrap { padding: 10px 14px; }
+      .brand-logo { width: 38px; height: 38px; }
+      .brand h1 { font-size: 1rem; }
+      .btn-nav { padding: 8px 14px; font-size: 0.8rem; }
+      .pay-card { flex-direction: column; align-items: flex-start; }
+      .btn-copy { width: 100%; }
+      .admin-item { flex-direction: column; align-items: flex-start; }
+      .success-actions { flex-direction: column; }
+      .btn-wa-cta { width: 100%; }
+      .pin-input { font-size: 1.15rem; letter-spacing: 0.14em; }
     }
   </style>
 </head>
@@ -457,8 +673,8 @@
   <!-- Header -->
   <header>
     <div class="nav-wrap">
-      <a href="#" class="brand">
-        <svg class="brand-logo" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <a href="#top" class="brand" id="top">
+        <svg class="brand-logo" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M50 8C34 24 20 35 20 56C20 75 33 88 50 88C67 88 80 75 80 56C80 35 66 24 50 8Z" stroke="#064E3B" stroke-width="4" fill="#F8FAFC"/>
           <path d="M50 18C42 28 35 34 35 44H65C65 34 58 28 50 18Z" fill="#C9A24D"/>
           <path d="M26 49L50 55L74 49V76L50 82L26 76V49Z" fill="#064E3B"/>
@@ -471,8 +687,8 @@
         </div>
       </a>
       <div class="nav-actions">
+        <a href="#katalog" class="btn-admin">Katalog</a>
         <a href="#pesan" class="btn-nav">Pesan</a>
-        <button type="button" class="btn-admin" onclick="bukaModalPin()">🔐 Admin</button>
       </div>
     </div>
   </header>
@@ -481,18 +697,18 @@
   <section class="hero">
     <div class="hero-card">
       <div>
-        <div class="hero-badge">✨ Resmi • Terhubung Database Real-time</div>
-        <h2>Cetak Buku Islami, Desain &amp; Pembuatan Aplikasi Digital</h2>
-        <p>Katalog buku dan harga aplikasi siap pakai selalu tersinkron otomatis dari database. Untuk desain baru, silakan konsultasikan via WhatsApp.</p>
+        <div class="hero-badge">Resmi • Terhubung Database Real-time</div>
+        <h2>Cetak Buku Islami, Produk Digital, Desain &amp; Pembuatan Aplikasi</h2>
+        <p>Tersedia format cetak fisik maupun digital sesuai pilihan produk. Katalog selalu tersinkron otomatis dari database; untuk desain baru atau aplikasi custom, silakan konsultasikan via WhatsApp.</p>
         <div class="hero-btns">
           <a href="#katalog" class="btn-gold">Lihat Katalog</a>
           <a href="#pesan" class="btn-ghost">Form Pemesanan</a>
         </div>
       </div>
-      <div class="hero-stats">
-        <div class="stat-row"><span>Buku Fiqih &amp; Aqidah</span><strong>Rp 10.000</strong></div>
-        <div class="stat-row"><span>Kumpulan Khutbah</span><strong>Rp 30.000</strong></div>
-        <div class="stat-row"><span>Desain Baru / Custom</span><strong>Konsultasi WA</strong></div>
+      <div class="hero-stats" aria-live="polite">
+        <div class="stat-row"><span>Produk &amp; Layanan Aktif</span><strong id="heroActiveCount">-</strong></div>
+        <div class="stat-row"><span>Harga Buku</span><strong id="heroBookRange">-</strong></div>
+        <div class="stat-row"><span>Aplikasi / Desain</span><strong id="heroAppInfo">Konsultasi WA</strong></div>
         <div class="stat-row"><span>Status Database</span><strong id="heroDbStatus">Memuat...</strong></div>
       </div>
     </div>
@@ -500,54 +716,90 @@
 
   <main class="container">
 
-    <!-- Panel Admin (Terkunci PIN 6 Angka) -->
+    <!-- Panel Admin (Autentikasi Server-Side) -->
     <section id="adminPanel" class="admin-panel" hidden>
       <div class="admin-top">
         <div>
-          <h3 style="color:var(--primary)">⚙️ Panel Admin Katalog</h3>
-          <p style="font-size:0.84rem;color:var(--muted)">Setiap perubahan langsung tersimpan ke Google Sheets &amp; terbaca di semua perangkat.</p>
+          <h3 style="color:var(--primary)">Panel Admin darul_muttaqien</h3>
+          <p style="font-size:0.84rem;color:var(--muted)">Sesi aktif diverifikasi server. Semua perubahan tersimpan langsung ke Google Sheets.</p>
         </div>
-        <button type="button" class="btn-admin" onclick="tutupAdmin()">Tutup &amp; Kunci 🔒</button>
+        <button type="button" class="btn-admin" id="btnCloseAdmin">Tutup &amp; Logout</button>
       </div>
 
-      <div class="admin-grid">
-        <form id="catalogForm">
-          <input type="hidden" id="editId" />
-          <div class="form-group">
-            <label>Kategori / Jenis Katalog</label>
-            <select id="itemCategory" class="form-control">
-              <option value="Buku">Buku</option>
-              <option value="Aplikasi">Aplikasi (Isi harga jika sudah tersedia)</option>
-              <option value="Desain">Desain Baru (Set harga 0 untuk Konsultasi WA)</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>Nama Buku / Aplikasi / Layanan *</label>
-            <input type="text" id="itemName" class="form-control" required placeholder="Contoh: Aplikasi E-Raport MDTA" />
-          </div>
-          <div class="form-group">
-            <label>Harga (Rp) — <small style="font-weight:400;color:var(--muted)">Isi 0 jika khusus Konsultasi WA</small></label>
-            <input type="number" id="itemPrice" class="form-control" min="0" value="0" />
-          </div>
-          <div class="form-group">
-            <label>Status</label>
-            <select id="itemStatus" class="form-control">
-              <option value="Tersedia">Tersedia (Tampil)</option>
-              <option value="Disembunyikan">Disembunyikan</option>
-              <option value="Konsultasi WA">Konsultasi WA</option>
-            </select>
-          </div>
-          <div style="display:flex;gap:8px">
-            <button type="submit" id="btnSaveCat" class="btn-submit" style="padding:11px">Simpan ke Database</button>
-            <button type="button" class="btn-admin" onclick="resetCatForm()">Reset</button>
-          </div>
-          <div id="adminAlert" class="alert"></div>
-        </form>
+      <div class="admin-tabs" role="tablist" aria-label="Menu Admin">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" id="adminTabKatalog" data-admin-tab="katalog">Kelola Katalog</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" id="adminTabPesanan" data-admin-tab="pesanan">Pesanan Masuk</button>
+      </div>
 
-        <div>
-          <h4 style="margin-bottom:10px;color:var(--primary)">Daftar Katalog di Database</h4>
-          <div id="adminList" class="admin-list"></div>
+      <!-- Tab Katalog Admin -->
+      <div id="adminPaneKatalog" class="admin-pane" role="tabpanel">
+        <div class="admin-grid">
+          <form id="catalogForm">
+            <input type="hidden" id="editMode" value="create" />
+            <input type="hidden" id="editId" value="" />
+            <div id="editModeBanner" class="edit-banner"></div>
+
+            <div class="form-group">
+              <label for="itemCode">Kode Item (Opsional untuk item baru)</label>
+              <input type="text" id="itemCode" class="form-control" maxlength="24" placeholder="Kosongkan untuk otomatis, mis. BK-06" />
+              <span class="form-hint">Hanya huruf, angka, tanda minus (-) atau garis bawah (_).</span>
+            </div>
+            <div class="form-group">
+              <label for="itemCategory">Kategori / Jenis Katalog</label>
+              <select id="itemCategory" class="form-control">
+                <option value="Buku">Buku</option>
+                <option value="Aplikasi">Aplikasi (Isi harga jika siap pakai)</option>
+                <option value="Desain">Desain Baru (Set harga 0 untuk Konsultasi WA)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="itemName">Nama Buku / Aplikasi / Layanan *</label>
+              <input type="text" id="itemName" class="form-control" required maxlength="150" placeholder="Contoh: Aplikasi E-Raport MDTA" />
+            </div>
+            <div class="form-group">
+              <label for="itemPrice">Harga (Rp) — <small style="font-weight:400;color:var(--muted)">Isi 0 jika khusus Konsultasi WA</small></label>
+              <input type="number" id="itemPrice" class="form-control" min="0" max="100000000" step="1" value="0" />
+            </div>
+            <div class="form-group">
+              <label for="itemStatus">Status</label>
+              <select id="itemStatus" class="form-control">
+                <option value="Tersedia">Tersedia (Tampil)</option>
+                <option value="Disembunyikan">Disembunyikan</option>
+                <option value="Konsultasi WA">Konsultasi WA</option>
+                <option value="Sesuai Kerumitan (WA)">Sesuai Kerumitan (WA)</option>
+              </select>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="submit" id="btnSaveCat" class="btn-submit" style="padding:11px;flex:1">Simpan ke Database</button>
+              <button type="button" class="btn-admin" id="btnCancelEdit">Reset / Batal</button>
+            </div>
+            <div id="adminAlert" class="alert" role="status" aria-live="polite"></div>
+          </form>
+
+          <div>
+            <h4 style="margin-bottom:10px;color:var(--primary)">Daftar Katalog di Database</h4>
+            <div id="adminList" class="admin-list"></div>
+          </div>
         </div>
+      </div>
+
+      <!-- Tab Pesanan Admin -->
+      <div id="adminPanePesanan" class="admin-pane" role="tabpanel" hidden>
+        <div class="orders-toolbar">
+          <select id="adminOrderFilter" class="form-control" aria-label="Filter status pesanan">
+            <option value="">Semua Status</option>
+            <option value="Menunggu Verifikasi">Menunggu Verifikasi</option>
+            <option value="Konsultasi / Belum Bayar">Konsultasi / Belum Bayar</option>
+            <option value="Diproses">Diproses</option>
+            <option value="Dikirim">Dikirim</option>
+            <option value="Selesai">Selesai</option>
+            <option value="Dibatalkan">Dibatalkan</option>
+          </select>
+          <button type="button" class="btn-admin" id="btnRefreshOrders">Segarkan Pesanan</button>
+          <small id="adminOrdersCount" style="color:var(--muted)"></small>
+        </div>
+        <div id="adminOrdersAlert" class="alert" role="status" aria-live="polite" style="margin-top:0;margin-bottom:12px;"></div>
+        <div id="adminOrdersList" class="admin-list" style="max-height:560px"></div>
       </div>
     </section>
 
@@ -556,10 +808,25 @@
       <div class="sec-head">
         <div>
           <h3>Katalog Buku, Aplikasi &amp; Layanan</h3>
-          <p>Aplikasi tersedia menampilkan harga resmi. Untuk desain baru, silakan konsultasikan via WA.</p>
+          <p>Produk tersedia menampilkan harga resmi. Untuk desain baru atau aplikasi custom, silakan konsultasikan via WA.</p>
         </div>
-        <button type="button" class="sync-badge" onclick="muatKatalogDariDB()">🔄 Segarkan Data</button>
+        <button type="button" class="sync-badge" id="btnSyncCatalog">Segarkan Data</button>
       </div>
+
+      <div id="offlineBanner" class="offline-banner" role="status" aria-live="polite">
+        Koneksi database sementara tidak terjangkau. Data yang tampil berasal dari penyimpanan lokal/default sehingga harga atau ketersediaan mungkin belum versi terbaru.
+      </div>
+
+      <div class="catalog-tools">
+        <div class="filter-pills" id="catalogFilters" role="group" aria-label="Filter kategori katalog">
+          <button type="button" class="pill-btn active" data-filter="Semua">Semua</button>
+          <button type="button" class="pill-btn" data-filter="Buku">Buku</button>
+          <button type="button" class="pill-btn" data-filter="Aplikasi">Aplikasi</button>
+          <button type="button" class="pill-btn" data-filter="Desain">Desain</button>
+        </div>
+        <input type="search" id="catalogSearch" class="search-input" placeholder="Cari buku, aplikasi, atau kode..." aria-label="Cari katalog" />
+      </div>
+
       <div id="catalogGrid" class="catalog-grid">
         <p style="color:var(--muted)">Memuat katalog dari database...</p>
       </div>
@@ -579,14 +846,14 @@
             <span>DANA</span>
             <strong>0853 8227 9767</strong>
           </div>
-          <button type="button" class="btn-copy" onclick="salin('085382279767', this)">Salin</button>
+          <button type="button" class="btn-copy" data-copy="085382279767">Salin</button>
         </div>
         <div class="pay-card">
           <div>
             <span>Bank BNI</span>
             <strong>459780395</strong>
           </div>
-          <button type="button" class="btn-copy" onclick="salin('459780395', this)">Salin</button>
+          <button type="button" class="btn-copy" data-copy="459780395">Salin</button>
         </div>
       </div>
     </section>
@@ -601,400 +868,1339 @@
       </div>
 
       <div class="order-box">
-        <div class="tabs">
-          <button type="button" class="tab-btn active" onclick="pilihTab('Pesan Produk')">📚 Pesan Buku / Aplikasi</button>
-          <button type="button" class="tab-btn" onclick="pilihTab('Desain Baru')">🎨 Desain Baru (WA)</button>
-          <button type="button" class="tab-btn" onclick="pilihTab('Aplikasi Custom')">💻 Aplikasi Custom (WA)</button>
+        <!-- Kotak Sukses + Tombol Konfirmasi WA Eksplisit -->
+        <div id="orderSuccessBox" class="success-box" role="status" aria-live="polite">
+          <h4>Pesanan Berhasil Disimpan!</h4>
+          <p>Klik tombol WhatsApp di bawah untuk langsung mengirim konfirmasi ke admin.</p>
+          <div id="orderSuccessMeta" class="success-meta"></div>
+          <div class="success-actions">
+            <a id="waConfirmLink" class="btn-wa-cta" href="#" target="_blank" rel="noopener noreferrer">Konfirmasi via WhatsApp Sekarang</a>
+            <button type="button" class="btn-copy" id="btnCopyWaMsg">Salin Pesan WA</button>
+            <button type="button" class="btn-admin" id="btnNewOrder">Buat Pesanan Baru</button>
+          </div>
         </div>
 
-        <form id="orderForm">
+        <div class="tabs" id="orderTabs" role="tablist" aria-label="Jenis pemesanan">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="Pesan Produk">Pesan Buku / Aplikasi</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="Desain Baru">Desain Baru (WA)</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="Aplikasi Custom">Aplikasi Custom (WA)</button>
+        </div>
+
+        <form id="orderForm" novalidate>
+          <!-- Honeypot Anti-Spam -->
+          <div class="hp-field" aria-hidden="true">
+            <label for="hpWebsite">Jangan diisi</label>
+            <input type="text" id="hpWebsite" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+
           <div class="form-group">
-            <label>Nama Lengkap *</label>
-            <input type="text" id="nama" class="form-control" required placeholder="Masukkan nama lengkap" />
+            <label for="nama">Nama Lengkap *</label>
+            <input type="text" id="nama" class="form-control" required maxlength="100" autocomplete="name" placeholder="Masukkan nama lengkap" />
           </div>
           <div class="form-group">
-            <label>Nomor WhatsApp Aktif *</label>
-            <input type="tel" id="whatsapp" class="form-control" required placeholder="081234567890" />
-          </div>
-          <div class="form-group">
-            <label>Alamat Pengiriman / Keterangan *</label>
-            <textarea id="alamat" rows="2" class="form-control" required placeholder="Alamat lengkap atau catatan kebutuhan"></textarea>
+            <label for="whatsapp">Nomor WhatsApp Aktif *</label>
+            <input type="tel" id="whatsapp" class="form-control" required maxlength="16" autocomplete="tel" placeholder="081234567890" />
+            <span class="form-hint">Masukkan 9-15 digit angka aktif (contoh: 085382279767).</span>
           </div>
 
           <div id="areaProduk">
             <div class="form-row">
               <div class="form-group">
-                <label>Pilih Buku / Aplikasi Tersedia *</label>
-                <select id="produk" class="form-control" onchange="hitungTotal()"></select>
+                <label for="produk">Pilih Buku / Aplikasi Tersedia *</label>
+                <select id="produk" class="form-control"></select>
               </div>
               <div class="form-group">
-                <label>Jumlah (Qty)</label>
-                <input type="number" id="qty" class="form-control" value="1" min="1" oninput="hitungTotal()" />
+                <label for="qty">Jumlah (Qty)</label>
+                <input type="number" id="qty" class="form-control" value="1" min="1" max="999" step="1" />
               </div>
             </div>
+
+            <div class="form-group">
+              <label for="formatProduk">Format / Pengiriman *</label>
+              <select id="formatProduk" class="form-control">
+                <option value="Cetak Fisik">Cetak Fisik (Kirim ke Alamat)</option>
+                <option value="Digital">Digital (File / Link / Akses Online)</option>
+              </select>
+              <span class="form-hint" id="formatHint">Untuk Cetak Fisik, ongkos kirim dikonfirmasi melalui WhatsApp setelah pesanan masuk.</span>
+            </div>
+
+            <div id="noProductNotice" class="wa-notice">
+              Belum ada produk berharga yang tersedia saat ini. Silakan pilih tab <strong>Desain Baru (WA)</strong> atau <strong>Aplikasi Custom (WA)</strong>.
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="alamat" id="alamatLabel">Alamat Pengiriman Lengkap *</label>
+            <textarea id="alamat" rows="2" class="form-control" required maxlength="500" placeholder="Alamat lengkap pengiriman atau catatan pesanan"></textarea>
+            <span class="form-hint" id="alamatHint">Sertakan desa/kelurahan, kecamatan, kabupaten, dan kode pos bila cetak fisik.</span>
+          </div>
+
+          <div id="areaPembayaran">
             <div class="total-bar">
               <span>Total Pembayaran</span>
               <strong id="totalTampil">Rp 0</strong>
             </div>
             <div class="form-group">
-              <label>Metode Pembayaran *</label>
+              <label for="metodeBayar">Metode Pembayaran *</label>
               <select id="metodeBayar" class="form-control">
                 <option value="DANA (0853 8227 9767)">DANA — 0853 8227 9767</option>
                 <option value="Bank BNI (459780395)">Bank BNI — 459780395</option>
               </select>
             </div>
             <div class="form-group">
-              <label>Unggah Bukti Pembayaran (JPG / PNG) *</label>
+              <label for="buktiFile">Unggah Bukti Pembayaran (JPG / PNG / WebP) *</label>
               <label class="upload-area" for="buktiFile">
-                <span id="uploadLabel">📁 Klik untuk memilih foto bukti transfer</span>
-                <input type="file" id="buktiFile" accept="image/*" onchange="previewBukti(event)" />
-                <img id="previewImg" class="preview-img" alt="Preview Bukti" />
+                <span id="uploadLabel">Klik untuk memilih foto bukti transfer (maks. 5 MB)</span>
+                <input type="file" id="buktiFile" accept="image/jpeg,image/png,image/webp" />
+                <img id="previewImg" class="preview-img" alt="Pratinjau bukti pembayaran" />
               </label>
+              <div id="fileActions" class="file-actions">
+                <small id="fileInfo"></small>
+                <button type="button" class="btn-link-danger" id="btnClearFile">Hapus Foto</button>
+              </div>
             </div>
           </div>
 
           <div id="waNotice" class="wa-notice">
-            ℹ️ Untuk <strong>Desain Baru</strong> maupun <strong>Aplikasi Custom</strong>, harga menyesuaikan tingkat kerumitan. Klik tombol di bawah untuk menyimpan permintaan dan berkonsultasi langsung via WhatsApp <strong>085382279767</strong>.
+            Untuk <strong>Desain Baru</strong> maupun <strong>Aplikasi Custom</strong>, harga menyesuaikan tingkat kerumitan. Klik tombol di bawah untuk menyimpan permintaan dan berkonsultasi langsung via WhatsApp <strong>085382279767</strong>.
           </div>
 
           <button type="submit" id="btnSubmit" class="btn-submit">Kirim Pesanan &amp; Konfirmasi WhatsApp</button>
-          <div id="orderAlert" class="alert"></div>
+          <div id="orderAlert" class="alert" role="status" aria-live="polite"></div>
         </form>
       </div>
     </section>
   </main>
 
-  <!-- Modal PIN 6 Angka -->
-  <div id="pinModal" class="modal-backdrop">
+  <!-- Modal PIN Admin -->
+  <div id="pinModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
     <div class="modal-card">
-      <h3>🔐 Login Admin</h3>
-      <p>Masukkan 6 angka PIN untuk mengelola katalog database</p>
-      <input type="password" id="pinInput" class="pin-input" maxlength="6" inputmode="numeric" placeholder="••••••" />
-      <div id="pinError" style="color:var(--danger);font-size:0.82rem;font-weight:700;margin-bottom:10px;display:none;">PIN salah! Masukkan 6 angka yang benar.</div>
+      <h3 id="pinModalTitle">Login Admin</h3>
+      <p>Masukkan PIN admin (minimal 6 karakter) untuk mengelola katalog dan pesanan</p>
+      <input type="password" id="pinInput" class="pin-input" maxlength="20" autocomplete="current-password" placeholder="••••••••" aria-label="PIN Admin" />
+      <div id="pinError" role="alert" style="color:var(--danger);font-size:0.82rem;font-weight:700;margin-bottom:10px;display:none;"></div>
       <div class="modal-actions">
-        <button type="button" class="btn-admin" onclick="tutupModalPin()">Batal</button>
-        <button type="button" class="btn-nav" onclick="verifikasiPin()">Masuk</button>
+        <button type="button" class="btn-admin" id="btnPinCancel">Batal</button>
+        <button type="button" class="btn-nav" id="btnPinSubmit">Masuk</button>
       </div>
     </div>
   </div>
 
   <footer>
-    &copy; 2026 <strong>darul_muttaqien — Smart Digital Solution</strong>. All rights reserved.
+    <div>&copy; 2026 <strong>darul_muttaqien — Smart Digital Solution</strong>. All rights reserved.</div>
+    <button type="button" class="footer-admin-btn" id="btnOpenAdmin">Panel Admin</button>
   </footer>
 
   <script>
-    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyzrJ9P0vMKQkiMh8ApaZ-tTlt8GM-1dlIl-kFmYhoYSWKsg83g_CPmhM5ip9UUG4R5/exec';
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzJkg5Zs43BTy5oppRo2InAIhNrBF28Uk0DtkImbZFNGWUPujFfC5UM0ZReD4Hqg6hH/exec';
     const NO_WA_ADMIN = '6285382279767';
-    const ADMIN_PIN = '123456'; // 6 angka PIN login admin
-    // HARUS SAMA PERSIS dengan CONFIG.ADMIN_TOKEN di Code.gs
-    const ADMIN_TOKEN = 'GANTI_TOKEN_RAHASIA_ADMIN';
+    const CACHE_KEY_CATALOG = 'dm_catalog_cache_v1';
+    const SESSION_KEY_ADMIN = 'dm_admin_session_v1';
 
     const FALLBACK_CATALOG = [
-      { Kode: 'BK-01', 'Nama Buku / Layanan': 'fiqih_dasar_mazhab_imam_asy_syafi_i', Kategori: 'Buku', 'Harga (Rp)': 10000, Status: 'Tersedia' },
-      { Kode: 'BK-02', 'Nama Buku / Layanan': 'aqidah_dasar_jilid_i', Kategori: 'Buku', 'Harga (Rp)': 10000, Status: 'Tersedia' },
-      { Kode: 'BK-03', 'Nama Buku / Layanan': 'aqidah_dasar_jilid_ii', Kategori: 'Buku', 'Harga (Rp)': 10000, Status: 'Tersedia' },
-      { Kode: 'BK-04', 'Nama Buku / Layanan': 'kumpulan khutbah jilid 1', Kategori: 'Buku', 'Harga (Rp)': 30000, Status: 'Tersedia' },
-      { Kode: 'BK-05', 'Nama Buku / Layanan': 'kumpulan khutbah jilid 2', Kategori: 'Buku', 'Harga (Rp)': 30000, Status: 'Tersedia' },
+      { Kode: 'BK-01', 'Nama Buku / Layanan': "Fiqih Dasar Mazhab Imam Asy-Syafi'i", Kategori: 'Buku', 'Harga (Rp)': 10000, Status: 'Tersedia' },
+      { Kode: 'BK-02', 'Nama Buku / Layanan': 'Aqidah Dasar Jilid I', Kategori: 'Buku', 'Harga (Rp)': 10000, Status: 'Tersedia' },
+      { Kode: 'BK-03', 'Nama Buku / Layanan': 'Aqidah Dasar Jilid II', Kategori: 'Buku', 'Harga (Rp)': 10000, Status: 'Tersedia' },
+      { Kode: 'BK-04', 'Nama Buku / Layanan': 'Kumpulan Khutbah Jilid 1', Kategori: 'Buku', 'Harga (Rp)': 30000, Status: 'Tersedia' },
+      { Kode: 'BK-05', 'Nama Buku / Layanan': 'Kumpulan Khutbah Jilid 2', Kategori: 'Buku', 'Harga (Rp)': 30000, Status: 'Tersedia' },
       { Kode: 'DS-01', 'Nama Buku / Layanan': 'Jasa Desain / Cetak Custom', Kategori: 'Desain', 'Harga (Rp)': 0, Status: 'Konsultasi WA' },
       { Kode: 'AP-01', 'Nama Buku / Layanan': 'Pembuatan Aplikasi Digital', Kategori: 'Aplikasi', 'Harga (Rp)': 0, Status: 'Sesuai Kerumitan (WA)' }
     ];
 
+    const VALID_ORDER_STATUS = [
+      'Menunggu Verifikasi',
+      'Konsultasi / Belum Bayar',
+      'Diproses',
+      'Dikirim',
+      'Selesai',
+      'Dibatalkan'
+    ];
+
+    const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+    const MAX_RAW_FILE_BYTES = 5 * 1024 * 1024; // 5 MB mentah sebelum kompresi
+
     let catalog = [];
+    let adminCatalog = [];
+    let adminOrders = [];
+    let activeCategoryFilter = 'Semua';
+    let searchKeyword = '';
     let layananAktif = 'Pesan Produk';
-    let fileBase64 = '', fileNama = '', fileMime = '';
+    let fileBase64 = '';
+    let fileNama = '';
+    let fileMime = '';
+    let lastWaMessage = '';
+    let lastFocusedBeforeModal = null;
 
-    function rupiah(n) { return 'Rp ' + Number(n || 0).toLocaleString('id-ID'); }
-    function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-
-    async function muatKatalogDariDB() {
-      const statusEl = document.getElementById('heroDbStatus');
-      statusEl.textContent = 'Sinkron...';
-      try {
-        const res = await fetch(`${SCRIPT_URL}?action=katalog&t=${Date.now()}`);
-        const json = await res.json();
-        if (json.status === 'success' && Array.isArray(json.data) && json.data.length > 0) {
-          catalog = json.data;
-          statusEl.textContent = 'Online ✓';
-        } else {
-          catalog = FALLBACK_CATALOG.slice();
-          statusEl.textContent = 'Online (Default)';
-        }
-      } catch (e) {
-        catalog = FALLBACK_CATALOG.slice();
-        statusEl.textContent = 'Lokal';
-      }
-      renderCatalog();
-      renderProductOptions();
-      renderAdminList();
+    // ---------- Utility ----------
+    function rupiah(n) {
+      return 'Rp ' + Number(n || 0).toLocaleString('id-ID');
     }
 
-    function renderCatalog() {
-      const grid = document.getElementById('catalogGrid');
-      const aktif = catalog.filter(x => x.Status !== 'Disembunyikan');
-      if (!aktif.length) {
-        grid.innerHTML = '<p style="color:var(--muted)">Belum ada katalog yang ditampilkan.</p>';
-        return;
-      }
-      grid.innerHTML = aktif.map(x => {
-        const nama = x['Nama Buku / Layanan'];
-        const kat = String(x.Kategori || 'Layanan');
-        const harga = Number(x['Harga (Rp)']) || 0;
-        const isBerharga = harga > 0;
-        const isDesain = kat.toLowerCase().includes('desain');
-        const labelHarga = isBerharga ? rupiah(harga) : 'Konsultasi WA';
-        const labelTombol = isBerharga ? 'Pilih / Pesan' : 'Konsultasi WA';
-        const aksi = isBerharga
-          ? `pilihProduk('${esc(nama)}')`
-          : `pilihTab('${isDesain ? 'Desain Baru' : 'Aplikasi Custom'}')`;
-
-        return `
-          <article class="card">
-            <div>
-              <span class="tag ${isBerharga ? '' : 'app'}">${esc(kat)}</span>
-              <h4>${esc(nama)}</h4>
-              <p class="desc">${isBerharga ? 'Siap dipesan — ' + esc(x.Status || 'Tersedia') : 'Harga menyesuaikan kebutuhan. Silakan konsultasikan via WA.'}</p>
-            </div>
-            <div class="card-foot">
-              <span class="price">${labelHarga}</span>
-              <button class="btn-sm" onclick="${aksi}">${labelTombol}</button>
-            </div>
-          </article>
-        `;
-      }).join('');
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
     }
 
-    function renderProductOptions() {
-      const sel = document.getElementById('produk');
-      const items = catalog.filter(x => x.Status !== 'Disembunyikan' && (Number(x['Harga (Rp)']) || 0) > 0);
-      sel.innerHTML = items.map(x =>
-        `<option value="${esc(x['Nama Buku / Layanan'])}" data-harga="${Number(x['Harga (Rp)']) || 0}">[${esc(x.Kategori)}] ${esc(x['Nama Buku / Layanan'])} — ${rupiah(x['Harga (Rp)'])}</option>`
-      ).join('');
-      hitungTotal();
+    function safeUrl(url) {
+      const s = String(url || '').trim();
+      return /^https?:\/\//i.test(s) ? s : '';
     }
 
-    function renderAdminList() {
-      const el = document.getElementById('adminList');
-      if (!el) return;
-      el.innerHTML = catalog.map(x => `
-        <div class="admin-item">
-          <div>
-            <strong>${esc(x['Nama Buku / Layanan'])}</strong>
-            <small>${esc(x.Kode)} • ${esc(x.Kategori)} • ${Number(x['Harga (Rp)']) > 0 ? rupiah(x['Harga (Rp)']) : 'Konsultasi WA'} • ${esc(x.Status)}</small>
-          </div>
-          <div class="item-btns">
-            <button type="button" onclick="editItem('${esc(x.Kode)}')">Ubah</button>
-            <button type="button" class="del" onclick="hapusItem('${esc(x.Kode)}')">Hapus</button>
-          </div>
-        </div>
-      `).join('');
+    function isPurchasableItem(item) {
+      const harga = Number(item['Harga (Rp)']) || 0;
+      const status = String(item.Status || '').trim();
+      return harga > 0
+        && status !== 'Disembunyikan'
+        && status !== 'Konsultasi WA'
+        && status !== 'Sesuai Kerumitan (WA)';
     }
 
-    // Modal PIN 6 Angka
-    function bukaModalPin() {
-      if (!document.getElementById('adminPanel').hidden) return;
-      document.getElementById('pinInput').value = '';
-      document.getElementById('pinError').style.display = 'none';
-      document.getElementById('pinModal').classList.add('show');
-      setTimeout(() => document.getElementById('pinInput').focus(), 100);
-    }
-    function tutupModalPin() { document.getElementById('pinModal').classList.remove('show'); }
-    function verifikasiPin() {
-      const pin = document.getElementById('pinInput').value.trim();
-      if (/^\d{6}$/.test(pin) && pin === ADMIN_PIN) {
-        tutupModalPin();
-        document.getElementById('adminPanel').hidden = false;
-        document.getElementById('adminPanel').scrollIntoView({ behavior: 'smooth' });
-      } else {
-        document.getElementById('pinError').style.display = 'block';
-      }
-    }
-    document.getElementById('pinInput').addEventListener('keydown', e => { if (e.key === 'Enter') verifikasiPin(); });
-    function tutupAdmin() { document.getElementById('adminPanel').hidden = true; }
-
-    function resetCatForm() {
-      document.getElementById('catalogForm').reset();
-      document.getElementById('editId').value = '';
-    }
-    function editItem(kode) {
-      const x = catalog.find(i => String(i.Kode) === String(kode));
-      if (!x) return;
-      document.getElementById('editId').value = x.Kode;
-      document.getElementById('itemCategory').value = x.Kategori || 'Buku';
-      document.getElementById('itemName').value = x['Nama Buku / Layanan'];
-      document.getElementById('itemPrice').value = Number(x['Harga (Rp)']) || 0;
-      document.getElementById('itemStatus').value = x.Status || 'Tersedia';
+    function normalizeWaForLink(raw) {
+      const digits = String(raw || '').replace(/\D/g, '');
+      if (!digits) return '';
+      return digits.startsWith('0') ? ('62' + digits.slice(1)) : digits;
     }
 
     function showAlert(id, msg, type) {
       const el = document.getElementById(id);
+      if (!el) return;
       el.textContent = msg;
       el.className = 'alert ' + type;
       el.style.display = 'block';
     }
 
-    // Simpan perubahan katalog ke Google Sheets (Sudah menyertakan adminToken)
-    document.getElementById('catalogForm').addEventListener('submit', async e => {
-      e.preventDefault();
-      const btn = document.getElementById('btnSaveCat');
-      btn.disabled = true;
-      btn.textContent = 'Menyimpan...';
+    function hideAlert(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.style.display = 'none';
+      el.textContent = '';
+    }
 
-      const payload = {
-        action: 'saveCatalog',
-        adminToken: ADMIN_TOKEN,
-        kode: document.getElementById('editId').value || ('DM-' + Date.now().toString().slice(-4)),
-        nama: document.getElementById('itemName').value.trim(),
-        kategori: document.getElementById('itemCategory').value,
-        harga: Number(document.getElementById('itemPrice').value) || 0,
-        status: document.getElementById('itemStatus').value
-      };
+    function getAdminToken() {
+      try { return sessionStorage.getItem(SESSION_KEY_ADMIN) || ''; } catch (e) { return ''; }
+    }
 
+    function setAdminToken(token) {
       try {
-        const res = await fetch(SCRIPT_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        });
-        const json = await res.json();
-        if (json.status === 'success') {
-          showAlert('adminAlert', '✅ Berhasil disimpan ke database & langsung diperbarui!', 'ok');
-          resetCatForm();
-          await muatKatalogDariDB();
-        } else {
-          showAlert('adminAlert', '❌ Gagal: ' + (json.message || 'Cek token admin di Code.gs'), 'err');
-        }
-      } catch (err) {
-        showAlert('adminAlert', '❌ Gagal terhubung ke server.', 'err');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Simpan ke Database';
+        if (token) sessionStorage.setItem(SESSION_KEY_ADMIN, token);
+        else sessionStorage.removeItem(SESSION_KEY_ADMIN);
+      } catch (e) {}
+    }
+
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (e) {}
       }
-    });
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
 
-    async function hapusItem(kode) {
-      if (!confirm('Hapus item ' + kode + ' dari database?')) return;
+    async function apiFetch(url, options, timeoutMs) {
+      const controller = new AbortController();
+      const timer = setTimeout(function () { controller.abort(); }, timeoutMs || 15000);
       try {
-        const res = await fetch(SCRIPT_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'deleteCatalog',
-            adminToken: ADMIN_TOKEN,
-            kode
-          })
-        });
-        const json = await res.json();
-        if (json.status === 'success') {
-          showAlert('adminAlert', '🗑️ Item berhasil dihapus dari database.', 'ok');
-          await muatKatalogDariDB();
-        } else {
-          showAlert('adminAlert', '❌ Gagal menghapus: ' + (json.message || ''), 'err');
+        const res = await fetch(url, Object.assign({}, options, { signal: controller.signal }));
+        if (!res.ok) {
+          throw new Error('HTTP ' + res.status);
+        }
+        const text = await res.text();
+        try {
+          return JSON.parse(text);
+        } catch (e) {
+          throw new Error('Respons server bukan JSON yang valid.');
         }
       } catch (err) {
-        showAlert('adminAlert', '❌ Gagal terhubung ke server.', 'err');
+        if (err && err.name === 'AbortError') {
+          throw new Error('Koneksi ke server melebihi batas waktu. Silakan coba lagi.');
+        }
+        throw err;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function apiGet(queryParams, timeoutMs) {
+      const sep = SCRIPT_URL.indexOf('?') === -1 ? '?' : '&';
+      return apiFetch(SCRIPT_URL + sep + queryParams + '&t=' + Date.now(), { method: 'GET' }, timeoutMs || 12000);
+    }
+
+    function apiPost(payload, timeoutMs) {
+      return apiFetch(SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      }, timeoutMs || 25000);
+    }
+
+    // ---------- Cache Lokal Katalog (Stale-While-Revalidate) ----------
+    function readCatalogCache() {
+      try {
+        const raw = localStorage.getItem(CACHE_KEY_CATALOG);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.data) && parsed.data.length > 0) {
+          return parsed.data;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function saveCatalogCache(data) {
+      try {
+        localStorage.setItem(CACHE_KEY_CATALOG, JSON.stringify({ ts: Date.now(), data: data }));
+      } catch (e) {}
+    }
+
+    // ---------- Hero Stats Dinamis ----------
+    function updateHeroStats(statusLabel) {
+      const aktif = catalog.filter(function (x) { return x.Status !== 'Disembunyikan'; });
+      document.getElementById('heroActiveCount').textContent = aktif.length + ' Item';
+
+      const bookPrices = aktif
+        .filter(function (x) {
+          return String(x.Kategori || '').toLowerCase().indexOf('buku') !== -1 && isPurchasableItem(x);
+        })
+        .map(function (x) { return Number(x['Harga (Rp)']); });
+
+      const bookEl = document.getElementById('heroBookRange');
+      if (bookPrices.length > 0) {
+        const minP = Math.min.apply(null, bookPrices);
+        const maxP = Math.max.apply(null, bookPrices);
+        bookEl.textContent = minP === maxP ? rupiah(minP) : (rupiah(minP) + ' – ' + rupiah(maxP));
+      } else {
+        bookEl.textContent = 'Konsultasi WA';
+      }
+
+      const appPrices = aktif
+        .filter(function (x) {
+          return String(x.Kategori || '').toLowerCase().indexOf('aplikasi') !== -1 && isPurchasableItem(x);
+        })
+        .map(function (x) { return Number(x['Harga (Rp)']); });
+
+      document.getElementById('heroAppInfo').textContent = appPrices.length > 0
+        ? ('Mulai ' + rupiah(Math.min.apply(null, appPrices)))
+        : 'Konsultasi WA';
+
+      if (statusLabel) {
+        document.getElementById('heroDbStatus').textContent = statusLabel;
+      }
+    }
+
+    // ---------- Memuat Katalog Publik ----------
+    async function muatKatalogDariDB() {
+      const syncBtn = document.getElementById('btnSyncCatalog');
+      const offlineBanner = document.getElementById('offlineBanner');
+      syncBtn.disabled = true;
+
+      // Render cepat dari cache lokal jika tersedia
+      const cached = readCatalogCache();
+      if (catalog.length === 0 && cached) {
+        catalog = cached;
+        renderCatalog();
+        renderProductOptions();
+        updateHeroStats('Sinkron...');
+      } else {
+        document.getElementById('heroDbStatus').textContent = 'Sinkron...';
+      }
+
+      try {
+        const json = await apiGet('action=katalog', 12000);
+        if (json.status === 'success' && Array.isArray(json.data)) {
+          catalog = json.data.filter(function (x) { return x.Status !== 'Disembunyikan'; });
+          saveCatalogCache(catalog);
+          offlineBanner.style.display = 'none';
+          updateHeroStats('Online ✓');
+        } else {
+          throw new Error(json.message || 'Gagal membaca katalog.');
+        }
+      } catch (e) {
+        if (cached && cached.length > 0) {
+          catalog = cached;
+          updateHeroStats('Offline (Cache)');
+        } else {
+          catalog = FALLBACK_CATALOG.slice();
+          updateHeroStats('Mode Offline');
+        }
+        offlineBanner.style.display = 'block';
+      } finally {
+        syncBtn.disabled = false;
+      }
+
+      renderCatalog();
+      renderProductOptions();
+    }
+
+    // ---------- Render Katalog ----------
+    function renderCatalog() {
+      const grid = document.getElementById('catalogGrid');
+      const kw = searchKeyword.toLowerCase();
+
+      const filtered = catalog.filter(function (x) {
+        if (x.Status === 'Disembunyikan') return false;
+        const kat = String(x.Kategori || 'Layanan');
+        if (activeCategoryFilter !== 'Semua' && kat.toLowerCase() !== activeCategoryFilter.toLowerCase()) {
+          return false;
+        }
+        if (kw) {
+          const hay = (String(x['Nama Buku / Layanan'] || '') + ' ' + kat + ' ' + String(x.Kode || '')).toLowerCase();
+          return hay.indexOf(kw) !== -1;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = '<p style="color:var(--muted);grid-column:1/-1;">Tidak ada produk atau layanan yang cocok dengan filter saat ini.</p>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(function (x) {
+        const kode = String(x.Kode || '');
+        const nama = String(x['Nama Buku / Layanan'] || '');
+        const kat = String(x.Kategori || 'Layanan');
+        const harga = Number(x['Harga (Rp)']) || 0;
+        const bisaPesan = isPurchasableItem(x);
+        const isDesain = kat.toLowerCase().indexOf('desain') !== -1;
+        const labelHarga = bisaPesan ? rupiah(harga) : 'Konsultasi WA';
+        const labelTombol = bisaPesan ? 'Pilih / Pesan' : 'Konsultasi WA';
+        const tipeFormat = kat.toLowerCase().indexOf('buku') !== -1
+          ? 'Cetak Fisik / Digital'
+          : (kat.toLowerCase().indexOf('aplikasi') !== -1 ? 'Produk Digital / Lisensi' : 'Layanan Custom');
+
+        const actionType = bisaPesan ? 'order' : (isDesain ? 'desain' : 'aplikasi');
+        const descText = bisaPesan
+          ? (tipeFormat + ' — ' + (x.Status || 'Tersedia'))
+          : 'Harga menyesuaikan tingkat kerumitan. Silakan konsultasikan via WA.';
+
+        return (
+          '<article class="card">' +
+            '<div>' +
+              '<span class="tag ' + (bisaPesan ? '' : 'app') + '">' + esc(kat) + '</span>' +
+              '<h4>' + esc(nama) + '</h4>' +
+              '<p class="desc">' + esc(descText) + '</p>' +
+            '</div>' +
+            '<div class="card-foot">' +
+              '<span class="price">' + esc(labelHarga) + '</span>' +
+              '<button type="button" class="btn-sm" data-card-action="' + esc(actionType) + '" data-kode="' + esc(kode) + '">' + esc(labelTombol) + '</button>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join('');
+    }
+
+    function renderProductOptions() {
+      const sel = document.getElementById('produk');
+      const items = catalog.filter(isPurchasableItem);
+      const prevVal = sel.value;
+
+      if (!items.length) {
+        sel.innerHTML = '<option value="">-- Tidak ada produk siap pesan --</option>';
+      } else {
+        sel.innerHTML = items.map(function (x) {
+          const kode = String(x.Kode || '');
+          const kat = String(x.Kategori || 'Layanan');
+          const nama = String(x['Nama Buku / Layanan'] || '');
+          const harga = Number(x['Harga (Rp)']) || 0;
+          return '<option value="' + esc(kode) + '" data-harga="' + harga + '" data-kat="' + esc(kat) + '" data-nama="' + esc(nama) + '">[' + esc(kat) + '] ' + esc(nama) + ' — ' + esc(rupiah(harga)) + '</option>';
+        }).join('');
+
+        for (let i = 0; i < sel.options.length; i++) {
+          if (sel.options[i].value === prevVal) { sel.selectedIndex = i; break; }
+        }
+      }
+
+      syncFormatBySelectedProduct();
+      updateOrderAvailabilityUI();
+      hitungTotal();
+    }
+
+    function syncFormatBySelectedProduct() {
+      const sel = document.getElementById('produk');
+      const opt = sel.options[sel.selectedIndex];
+      if (!opt) return;
+      const kat = String(opt.getAttribute('data-kat') || '').toLowerCase();
+      const formatEl = document.getElementById('formatProduk');
+      if (kat.indexOf('aplikasi') !== -1) {
+        formatEl.value = 'Digital';
+      } else if (kat.indexOf('buku') !== -1 && !formatEl.dataset.userChanged) {
+        formatEl.value = 'Cetak Fisik';
+      }
+      updateAlamatRequirement();
+    }
+
+    function updateAlamatRequirement() {
+      const isProduk = layananAktif === 'Pesan Produk';
+      const formatVal = document.getElementById('formatProduk').value;
+      const label = document.getElementById('alamatLabel');
+      const hint = document.getElementById('alamatHint');
+      const formatHint = document.getElementById('formatHint');
+      const alamatEl = document.getElementById('alamat');
+
+      if (!isProduk) {
+        label.textContent = 'Keterangan Kebutuhan Desain / Aplikasi *';
+        hint.textContent = 'Jelaskan konsep, fitur yang diinginkan, atau deadline agar konsultasi lebih cepat.';
+        alamatEl.placeholder = 'Contoh: Saya ingin membuat aplikasi absensi & nilai santri...';
+        alamatEl.required = true;
+      } else if (formatVal === 'Digital') {
+        label.textContent = 'Email / Catatan Pengiriman Digital (Opsional)';
+        hint.textContent = 'Produk digital dikirim via WhatsApp/email. Tidak perlu mengisi alamat fisik.';
+        formatHint.textContent = 'Format digital dikirim setelah pembayaran diverifikasi admin.';
+        alamatEl.placeholder = 'Contoh: kirim ke email nama@contoh.com (opsional)';
+        alamatEl.required = false;
+      } else {
+        label.textContent = 'Alamat Pengiriman Lengkap *';
+        hint.textContent = 'Sertakan desa/kelurahan, kecamatan, kabupaten, dan kode pos.';
+        formatHint.textContent = 'Untuk Cetak Fisik, ongkos kirim dikonfirmasi melalui WhatsApp setelah pesanan masuk.';
+        alamatEl.placeholder = 'Alamat lengkap pengiriman buku';
+        alamatEl.required = true;
+      }
+    }
+
+    function updateOrderAvailabilityUI() {
+      const isProduk = layananAktif === 'Pesan Produk';
+      const hasProduct = catalog.some(isPurchasableItem);
+      const notice = document.getElementById('noProductNotice');
+      const btnSubmit = document.getElementById('btnSubmit');
+
+      if (isProduk && !hasProduct) {
+        notice.style.display = 'block';
+        btnSubmit.disabled = true;
+      } else {
+        notice.style.display = 'none';
+        btnSubmit.disabled = false;
       }
     }
 
     function hitungTotal() {
       const sel = document.getElementById('produk');
       const opt = sel.options[sel.selectedIndex];
-      const harga = opt ? Number(opt.getAttribute('data-harga')) || 0 : 0;
-      const qty = Math.max(1, Number(document.getElementById('qty').value) || 1);
+      const harga = (opt && opt.value) ? (Number(opt.getAttribute('data-harga')) || 0) : 0;
+      const rawQty = Number(document.getElementById('qty').value);
+      const qty = isFinite(rawQty) && rawQty >= 1 ? Math.min(999, Math.floor(rawQty)) : 1;
       const total = harga * qty;
       document.getElementById('totalTampil').textContent = rupiah(total);
-      return { harga, qty, total };
+      return { harga: harga, qty: qty, total: total };
     }
 
     function pilihTab(tab) {
       layananAktif = tab;
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.textContent.includes(tab.split(' ')[0])));
+      const buttons = document.querySelectorAll('#orderTabs .tab-btn');
+      buttons.forEach(function (b) {
+        const isActive = b.dataset.tab === tab;
+        b.classList.toggle('active', isActive);
+        b.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+
       const isProduk = tab === 'Pesan Produk';
       document.getElementById('areaProduk').style.display = isProduk ? 'block' : 'none';
+      document.getElementById('areaPembayaran').style.display = isProduk ? 'block' : 'none';
       document.getElementById('waNotice').style.display = isProduk ? 'none' : 'block';
-      document.getElementById('btnSubmit').textContent = isProduk ? 'Kirim Pesanan & Konfirmasi WhatsApp' : 'Kirim & Konsultasi via WhatsApp';
-      if (!isProduk) document.getElementById('pesan').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('btnSubmit').textContent = isProduk
+        ? 'Kirim Pesanan & Konfirmasi WhatsApp'
+        : 'Kirim & Konsultasi via WhatsApp';
+
+      hideAlert('orderAlert');
+      updateAlamatRequirement();
+      updateOrderAvailabilityUI();
     }
 
-    function pilihProduk(nama) {
+    function pilihProdukByKode(kode) {
+      document.getElementById('orderSuccessBox').style.display = 'none';
+      document.getElementById('orderForm').style.display = 'block';
       pilihTab('Pesan Produk');
       const sel = document.getElementById('produk');
       for (let i = 0; i < sel.options.length; i++) {
-        if (sel.options[i].value === nama) { sel.selectedIndex = i; break; }
+        if (sel.options[i].value === kode) {
+          sel.selectedIndex = i;
+          break;
+        }
       }
+      document.getElementById('formatProduk').dataset.userChanged = '';
+      syncFormatBySelectedProduct();
       hitungTotal();
       document.getElementById('pesan').scrollIntoView({ behavior: 'smooth' });
     }
 
-    function salin(teks, btn) {
-      navigator.clipboard.writeText(teks).then(() => {
-        const a = btn.textContent; btn.textContent = 'Tersalin ✓';
-        setTimeout(() => btn.textContent = a, 1500);
+    // ---------- Kompresi & Validasi Foto Bukti ----------
+    function resetFileBukti() {
+      fileBase64 = '';
+      fileNama = '';
+      fileMime = '';
+      document.getElementById('buktiFile').value = '';
+      const img = document.getElementById('previewImg');
+      img.removeAttribute('src');
+      img.style.display = 'none';
+      document.getElementById('uploadLabel').textContent = 'Klik untuk memilih foto bukti transfer (maks. 5 MB)';
+      document.getElementById('fileActions').style.display = 'none';
+      document.getElementById('fileInfo').textContent = '';
+    }
+
+    function compressImageToJpeg(file) {
+      return new Promise(function (resolve, reject) {
+        const reader = new FileReader();
+        reader.onerror = function () { reject(new Error('Gagal membaca file gambar.')); };
+        reader.onload = function (ev) {
+          const img = new Image();
+          img.onerror = function () { reject(new Error('File bukan gambar yang valid atau rusak.')); };
+          img.onload = function () {
+            const maxDim = 1400;
+            let w = img.naturalWidth || img.width;
+            let h = img.naturalHeight || img.height;
+            if (!w || !h) { reject(new Error('Dimensi gambar tidak valid.')); return; }
+
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) {
+                h = Math.round(h * (maxDim / w));
+                w = maxDim;
+              } else {
+                w = Math.round(w * (maxDim / h));
+                h = maxDim;
+              }
+            }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+
+            let dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+            if (dataUrl.length > 3800000) {
+              dataUrl = canvas.toDataURL('image/jpeg', 0.68);
+            }
+            const approxBytes = Math.round(((dataUrl.split(',')[1] || '').length * 3) / 4);
+            resolve({ dataUrl: dataUrl, approxBytes: approxBytes });
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
       });
     }
 
-    function previewBukti(e) {
-      const f = e.target.files[0];
-      if (!f) return;
-      fileNama = f.name; fileMime = f.type;
-      const r = new FileReader();
-      r.onload = ev => {
-        fileBase64 = ev.target.result;
-        const img = document.getElementById('previewImg');
-        img.src = fileBase64; img.style.display = 'inline-block';
-        document.getElementById('uploadLabel').textContent = '✅ ' + f.name;
-      };
-      r.readAsDataURL(f);
+    // ---------- Reset & Submit Form Pemesanan ----------
+    function resetOrderFormFull() {
+      document.getElementById('orderForm').reset();
+      document.getElementById('qty').value = 1;
+      document.getElementById('formatProduk').dataset.userChanged = '';
+      resetFileBukti();
+      syncFormatBySelectedProduct();
+      hitungTotal();
+      hideAlert('orderAlert');
     }
 
-    document.getElementById('orderForm').addEventListener('submit', async e => {
+    async function handleOrderSubmit(e) {
       e.preventDefault();
+      hideAlert('orderAlert');
+
+      const hp = document.getElementById('hpWebsite').value.trim();
       const nama = document.getElementById('nama').value.trim();
       const whatsapp = document.getElementById('whatsapp').value.trim();
+      const waDigits = whatsapp.replace(/\D/g, '');
       const alamat = document.getElementById('alamat').value.trim();
-      if (layananAktif === 'Pesan Produk' && !fileBase64) {
-        showAlert('orderAlert', 'Mohon unggah bukti pembayaran terlebih dahulu.', 'err'); return;
+      const isProduk = layananAktif === 'Pesan Produk';
+      const formatProduk = document.getElementById('formatProduk').value;
+
+      if (nama.length < 2) {
+        showAlert('orderAlert', 'Mohon isi nama lengkap (minimal 2 karakter).', 'err');
+        return;
+      }
+      if (waDigits.length < 9 || waDigits.length > 15) {
+        showAlert('orderAlert', 'Nomor WhatsApp harus berisi 9-15 digit angka aktif.', 'err');
+        return;
+      }
+
+      if (!isProduk && alamat.length < 5) {
+        showAlert('orderAlert', 'Mohon jelaskan kebutuhan desain atau aplikasi Anda.', 'err');
+        return;
+      }
+
+      let kodeProduk = '';
+      let namaProduk = layananAktif;
+      let qtyFinal = 1;
+      let metodeBayar = 'Konsultasi WA';
+
+      if (isProduk) {
+        const sel = document.getElementById('produk');
+        const opt = sel.options[sel.selectedIndex];
+        kodeProduk = sel.value;
+        if (!kodeProduk || !opt) {
+          showAlert('orderAlert', 'Pilih buku atau aplikasi yang tersedia terlebih dahulu.', 'err');
+          return;
+        }
+        namaProduk = opt.getAttribute('data-nama') || opt.textContent;
+
+        const rawQty = Number(document.getElementById('qty').value);
+        if (!isFinite(rawQty) || Math.floor(rawQty) !== rawQty || rawQty < 1 || rawQty > 999) {
+          showAlert('orderAlert', 'Jumlah (Qty) harus bilangan bulat antara 1 sampai 999.', 'err');
+          return;
+        }
+        qtyFinal = rawQty;
+
+        if (formatProduk === 'Cetak Fisik' && alamat.length < 5) {
+          showAlert('orderAlert', 'Mohon isi alamat pengiriman lengkap untuk pesanan Cetak Fisik.', 'err');
+          return;
+        }
+
+        if (!fileBase64) {
+          showAlert('orderAlert', 'Mohon unggah bukti pembayaran terlebih dahulu.', 'err');
+          return;
+        }
+        metodeBayar = document.getElementById('metodeBayar').value;
       }
 
       const btn = document.getElementById('btnSubmit');
-      btn.disabled = true; btn.textContent = '⏳ Menyimpan pesanan...';
-      const { harga, qty, total } = hitungTotal();
-      const produk = layananAktif === 'Pesan Produk' ? document.getElementById('produk').value : layananAktif;
-      const metodeBayar = layananAktif === 'Pesan Produk' ? document.getElementById('metodeBayar').value : 'Konsultasi WA';
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan pesanan...';
 
       try {
-        const res = await fetch(SCRIPT_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            nama, whatsapp, alamat,
-            layanan: layananAktif === 'Pesan Produk' ? 'Pesan Buku' : layananAktif,
-            produk,
-            hargaSatuan: layananAktif === 'Pesan Produk' ? harga : 0,
-            qty: layananAktif === 'Pesan Produk' ? qty : 1,
-            metodeBayar,
-            buktiBase64: layananAktif === 'Pesan Produk' ? fileBase64 : '',
-            buktiNamaFile: layananAktif === 'Pesan Produk' ? fileNama : '',
-            buktiMimeType: layananAktif === 'Pesan Produk' ? fileMime : ''
-          })
-        });
-        const r = await res.json();
-        if (r.status === 'success') {
-          showAlert('orderAlert', '✅ Pesanan tersimpan! ID: ' + r.idTransaksi, 'ok');
-          const msg = layananAktif === 'Pesan Produk'
-            ? `Assalamu'alaikum Admin *darul_muttaqien*,\nID: ${r.idTransaksi}\nNama: ${nama}\nProduk: ${produk} (${qty}x)\nTotal: ${rupiah(total)}\nBayar: ${metodeBayar}\nBukti: ${r.linkBukti}`
-            : `Assalamu'alaikum Admin *darul_muttaqien*,\nID: ${r.idTransaksi}\nNama: ${nama}\nKonsultasi: ${layananAktif}\nKeterangan: ${alamat}`;
-          window.open(`https://wa.me/${NO_WA_ADMIN}?text=${encodeURIComponent(msg)}`, '_blank');
-        } else {
-          showAlert('orderAlert', '❌ Gagal: ' + (r.message || ''), 'err');
+        const res = await apiPost({
+          action: 'createOrder',
+          tipeOrder: isProduk ? 'produk' : 'konsultasi',
+          website: hp,
+          nama: nama,
+          whatsapp: whatsapp,
+          alamat: alamat,
+          layanan: isProduk ? '' : layananAktif,
+          kode: isProduk ? kodeProduk : '',
+          produk: isProduk ? namaProduk : layananAktif,
+          qty: isProduk ? qtyFinal : 1,
+          formatProduk: isProduk ? formatProduk : '',
+          metodeBayar: metodeBayar,
+          buktiBase64: isProduk ? fileBase64 : ''
+        }, 30000);
+
+        if (res.status !== 'success') {
+          showAlert('orderAlert', res.message || 'Gagal menyimpan pesanan.', 'err');
+          return;
         }
+
+        const buktiText = safeUrl(res.linkBukti) ? res.linkBukti : 'Tersimpan di sistem';
+        const totalRes = Number(res.totalHarga) || 0;
+        const msg = isProduk
+          ? "Assalamu'alaikum Admin *darul_muttaqien*,\n"
+            + 'ID: ' + res.idTransaksi + '\n'
+            + 'Nama: ' + nama + '\n'
+            + 'Produk: ' + (res.produk || namaProduk) + ' (' + (res.qty || qtyFinal) + 'x)\n'
+            + 'Format: ' + (res.formatProduk || formatProduk) + '\n'
+            + 'Total: ' + rupiah(totalRes) + '\n'
+            + 'Bayar: ' + metodeBayar + '\n'
+            + 'Bukti: ' + buktiText
+          : "Assalamu'alaikum Admin *darul_muttaqien*,\n"
+            + 'ID: ' + res.idTransaksi + '\n'
+            + 'Nama: ' + nama + '\n'
+            + 'Konsultasi: ' + layananAktif + '\n'
+            + 'Keterangan: ' + alamat;
+
+        lastWaMessage = msg;
+        const waUrl = 'https://wa.me/' + NO_WA_ADMIN + '?text=' + encodeURIComponent(msg);
+        document.getElementById('waConfirmLink').href = waUrl;
+
+        const metaEl = document.getElementById('orderSuccessMeta');
+        metaEl.innerHTML =
+          '<div><strong>ID Transaksi:</strong> ' + esc(res.idTransaksi) + '</div>' +
+          '<div><strong>Nama:</strong> ' + esc(nama) + '</div>' +
+          '<div><strong>Pesanan:</strong> ' + esc(isProduk ? ((res.produk || namaProduk) + ' (' + (res.qty || qtyFinal) + 'x — ' + (res.formatProduk || formatProduk) + ')') : layananAktif) + '</div>' +
+          (isProduk ? '<div><strong>Total Resmi:</strong> ' + esc(rupiah(totalRes)) + '</div>' : '') +
+          '<div><strong>Status:</strong> ' + esc(isProduk ? 'Menunggu Verifikasi' : 'Konsultasi / Belum Bayar') + '</div>';
+
+        resetOrderFormFull();
+        document.getElementById('orderForm').style.display = 'none';
+        document.getElementById('orderSuccessBox').style.display = 'block';
+        document.getElementById('orderSuccessBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
       } catch (err) {
-        showAlert('orderAlert', '❌ Gagal terhubung ke database.', 'err');
+        showAlert('orderAlert', err.message || 'Gagal terhubung ke database.', 'err');
       } finally {
         btn.disabled = false;
-        btn.textContent = layananAktif === 'Pesan Produk' ? 'Kirim Pesanan & Konfirmasi WhatsApp' : 'Kirim & Konsultasi via WhatsApp';
+        btn.textContent = layananAktif === 'Pesan Produk'
+          ? 'Kirim Pesanan & Konfirmasi WhatsApp'
+          : 'Kirim & Konsultasi via WhatsApp';
+        updateOrderAvailabilityUI();
+      }
+    }
+
+    // ---------- Modal PIN & Sesi Admin ----------
+    function bukaModalPin(pesanInfo) {
+      lastFocusedBeforeModal = document.activeElement;
+      const modal = document.getElementById('pinModal');
+      const errEl = document.getElementById('pinError');
+      document.getElementById('pinInput').value = '';
+      if (pesanInfo) {
+        errEl.textContent = pesanInfo;
+        errEl.style.display = 'block';
+      } else {
+        errEl.style.display = 'none';
+      }
+      modal.classList.add('show');
+      setTimeout(function () { document.getElementById('pinInput').focus(); }, 60);
+    }
+
+    function tutupModalPin() {
+      document.getElementById('pinModal').classList.remove('show');
+      if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === 'function') {
+        lastFocusedBeforeModal.focus();
+      }
+    }
+
+    function forceLockAdmin(pesan) {
+      setAdminToken('');
+      adminCatalog = [];
+      adminOrders = [];
+      document.getElementById('adminList').innerHTML = '';
+      document.getElementById('adminOrdersList').innerHTML = '';
+      document.getElementById('adminPanel').hidden = true;
+      resetCatForm();
+      if (pesan) bukaModalPin(pesan);
+    }
+
+    async function bukaAdminFlow() {
+      const existingToken = getAdminToken();
+      if (!existingToken) {
+        bukaModalPin();
+        return;
+      }
+      try {
+        const res = await apiPost({ action: 'verifyAdminSession', sessionToken: existingToken }, 10000);
+        if (res.status === 'success' && res.valid) {
+          await tampilkanPanelAdmin();
+        } else {
+          setAdminToken('');
+          bukaModalPin('Sesi admin sudah berakhir. Silakan masuk kembali.');
+        }
+      } catch (e) {
+        bukaModalPin('Gagal memverifikasi sesi. Silakan masuk kembali.');
+      }
+    }
+
+    async function verifikasiPinServer() {
+      const pinInput = document.getElementById('pinInput');
+      const pin = pinInput.value.trim();
+      const errEl = document.getElementById('pinError');
+      const btn = document.getElementById('btnPinSubmit');
+
+      if (pin.length < 6) {
+        errEl.textContent = 'Masukkan minimal 6 karakter PIN admin.';
+        errEl.style.display = 'block';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Memeriksa...';
+      errEl.style.display = 'none';
+
+      try {
+        const res = await apiPost({ action: 'adminLogin', pin: pin }, 15000);
+        if (res.status === 'success' && res.sessionToken) {
+          setAdminToken(res.sessionToken);
+          pinInput.value = '';
+          tutupModalPin();
+          await tampilkanPanelAdmin();
+        } else {
+          errEl.textContent = res.message || 'PIN admin tidak valid.';
+          errEl.style.display = 'block';
+        }
+      } catch (e) {
+        errEl.textContent = e.message || 'Gagal terhubung ke server.';
+        errEl.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Masuk';
+      }
+    }
+
+    async function tampilkanPanelAdmin() {
+      document.getElementById('adminPanel').hidden = false;
+      switchAdminTab('katalog');
+      document.getElementById('adminPanel').scrollIntoView({ behavior: 'smooth' });
+      await muatKatalogAdmin();
+    }
+
+    async function logoutAdmin() {
+      const token = getAdminToken();
+      forceLockAdmin();
+      if (token) {
+        try {
+          await apiPost({ action: 'adminLogout', sessionToken: token }, 8000);
+        } catch (e) {}
+      }
+    }
+
+    function switchAdminTab(tabName) {
+      const isKat = tabName === 'katalog';
+      document.getElementById('adminTabKatalog').classList.toggle('active', isKat);
+      document.getElementById('adminTabKatalog').setAttribute('aria-selected', isKat ? 'true' : 'false');
+      document.getElementById('adminTabPesanan').classList.toggle('active', !isKat);
+      document.getElementById('adminTabPesanan').setAttribute('aria-selected', !isKat ? 'true' : 'false');
+      document.getElementById('adminPaneKatalog').hidden = !isKat;
+      document.getElementById('adminPanePesanan').hidden = isKat;
+
+      if (!isKat) {
+        muatPesananAdmin();
+      }
+    }
+
+    // ---------- Admin: Katalog ----------
+    async function muatKatalogAdmin() {
+      const token = getAdminToken();
+      const listEl = document.getElementById('adminList');
+      listEl.innerHTML = '<p style="color:var(--muted);font-size:0.86rem;">Memuat katalog database...</p>';
+      try {
+        const res = await apiPost({ action: 'listCatalogAdmin', sessionToken: token }, 12000);
+        if (res.code === 'UNAUTHORIZED') {
+          forceLockAdmin(res.message);
+          return;
+        }
+        if (res.status === 'success' && Array.isArray(res.data)) {
+          adminCatalog = res.data;
+          renderAdminList();
+        } else {
+          listEl.innerHTML = '<p style="color:var(--danger);font-size:0.86rem;">' + esc(res.message || 'Gagal memuat katalog admin.') + '</p>';
+        }
+      } catch (e) {
+        listEl.innerHTML = '<p style="color:var(--danger);font-size:0.86rem;">' + esc(e.message) + '</p>';
+      }
+    }
+
+    function renderAdminList() {
+      const el = document.getElementById('adminList');
+      if (!adminCatalog.length) {
+        el.innerHTML = '<p style="color:var(--muted);font-size:0.86rem;">Belum ada item katalog di database.</p>';
+        return;
+      }
+      el.innerHTML = adminCatalog.map(function (x) {
+        const kode = String(x.Kode || '');
+        const harga = Number(x['Harga (Rp)']) || 0;
+        return (
+          '<div class="admin-item">' +
+            '<div>' +
+              '<strong>' + esc(x['Nama Buku / Layanan']) + '</strong>' +
+              '<small>' + esc(kode) + ' • ' + esc(x.Kategori) + ' • ' + esc(harga > 0 ? rupiah(harga) : 'Konsultasi WA') + ' • ' + esc(x.Status) + '</small>' +
+            '</div>' +
+            '<div class="item-btns">' +
+              '<button type="button" data-admin-edit="' + esc(kode) + '">Ubah</button>' +
+              '<button type="button" class="del" data-admin-del="' + esc(kode) + '">Hapus</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    function resetCatForm() {
+      document.getElementById('catalogForm').reset();
+      document.getElementById('editMode').value = 'create';
+      document.getElementById('editId').value = '';
+      document.getElementById('itemCode').disabled = false;
+      document.getElementById('editModeBanner').style.display = 'none';
+      document.getElementById('btnSaveCat').textContent = 'Simpan ke Database';
+    }
+
+    function startEditItem(kode) {
+      const item = adminCatalog.find(function (i) { return String(i.Kode) === String(kode); });
+      if (!item) return;
+      document.getElementById('editMode').value = 'update';
+      document.getElementById('editId').value = item.Kode;
+      document.getElementById('itemCode').value = item.Kode;
+      document.getElementById('itemCode').disabled = true;
+      document.getElementById('itemCategory').value = item.Kategori || 'Buku';
+      document.getElementById('itemName').value = item['Nama Buku / Layanan'] || '';
+      document.getElementById('itemPrice').value = Number(item['Harga (Rp)']) || 0;
+
+      const statusSel = document.getElementById('itemStatus');
+      const statusVal = String(item.Status || 'Tersedia');
+      statusSel.value = statusVal;
+      if (statusSel.value !== statusVal) statusSel.value = 'Tersedia';
+
+      const banner = document.getElementById('editModeBanner');
+      banner.textContent = 'Mode Edit: ' + item.Kode + ' — ' + item['Nama Buku / Layanan'];
+      banner.style.display = 'block';
+      document.getElementById('btnSaveCat').textContent = 'Simpan Perubahan';
+      document.getElementById('catalogForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    async function handleSaveCatalog(e) {
+      e.preventDefault();
+      hideAlert('adminAlert');
+      const token = getAdminToken();
+      const mode = document.getElementById('editMode').value;
+      const btn = document.getElementById('btnSaveCat');
+
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+
+      try {
+        const res = await apiPost({
+          action: 'saveCatalog',
+          sessionToken: token,
+          mode: mode,
+          kode: mode === 'update'
+            ? document.getElementById('editId').value
+            : document.getElementById('itemCode').value.trim(),
+          nama: document.getElementById('itemName').value.trim(),
+          kategori: document.getElementById('itemCategory').value,
+          harga: Number(document.getElementById('itemPrice').value),
+          status: document.getElementById('itemStatus').value
+        }, 15000);
+
+        if (res.code === 'UNAUTHORIZED') {
+          forceLockAdmin(res.message);
+          return;
+        }
+        if (res.status === 'success') {
+          showAlert('adminAlert', res.message || 'Katalog berhasil disimpan.', 'ok');
+          resetCatForm();
+          await muatKatalogAdmin();
+          await muatKatalogDariDB();
+        } else {
+          showAlert('adminAlert', res.message || 'Gagal menyimpan katalog.', 'err');
+        }
+      } catch (err) {
+        showAlert('adminAlert', err.message || 'Gagal terhubung ke server.', 'err');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = document.getElementById('editMode').value === 'update' ? 'Simpan Perubahan' : 'Simpan ke Database';
+      }
+    }
+
+    async function handleDeleteCatalog(kode, btnEl) {
+      if (!confirm('Hapus item ' + kode + ' dari database?')) return;
+      hideAlert('adminAlert');
+      const token = getAdminToken();
+      if (btnEl) btnEl.disabled = true;
+
+      try {
+        const res = await apiPost({
+          action: 'deleteCatalog',
+          sessionToken: token,
+          kode: kode
+        }, 15000);
+
+        if (res.code === 'UNAUTHORIZED') {
+          forceLockAdmin(res.message);
+          return;
+        }
+        if (res.status === 'success') {
+          showAlert('adminAlert', 'Item ' + kode + ' berhasil dihapus.', 'ok');
+          if (document.getElementById('editId').value === kode) resetCatForm();
+          await muatKatalogAdmin();
+          await muatKatalogDariDB();
+        } else {
+          showAlert('adminAlert', res.message || 'Gagal menghapus item.', 'err');
+        }
+      } catch (err) {
+        showAlert('adminAlert', err.message || 'Gagal terhubung ke server.', 'err');
+      } finally {
+        if (btnEl) btnEl.disabled = false;
+      }
+    }
+
+    // ---------- Admin: Pesanan Masuk ----------
+    async function muatPesananAdmin() {
+      const token = getAdminToken();
+      const listEl = document.getElementById('adminOrdersList');
+      const btn = document.getElementById('btnRefreshOrders');
+      hideAlert('adminOrdersAlert');
+      btn.disabled = true;
+      listEl.innerHTML = '<p style="color:var(--muted);font-size:0.86rem;">Memuat pesanan masuk...</p>';
+
+      try {
+        const res = await apiPost({ action: 'listOrders', sessionToken: token }, 15000);
+        if (res.code === 'UNAUTHORIZED') {
+          forceLockAdmin(res.message);
+          return;
+        }
+        if (res.status === 'success' && Array.isArray(res.data)) {
+          adminOrders = res.data;
+          document.getElementById('adminOrdersCount').textContent = 'Total tercatat: ' + (res.total || adminOrders.length) + ' pesanan';
+          renderAdminOrders();
+        } else {
+          listEl.innerHTML = '<p style="color:var(--danger);font-size:0.86rem;">' + esc(res.message || 'Gagal memuat pesanan.') + '</p>';
+        }
+      } catch (e) {
+        listEl.innerHTML = '<p style="color:var(--danger);font-size:0.86rem;">' + esc(e.message) + '</p>';
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function renderAdminOrders() {
+      const el = document.getElementById('adminOrdersList');
+      const filterStatus = document.getElementById('adminOrderFilter').value;
+      const rows = filterStatus
+        ? adminOrders.filter(function (o) { return o.status === filterStatus; })
+        : adminOrders;
+
+      if (!rows.length) {
+        el.innerHTML = '<p style="color:var(--muted);font-size:0.86rem;">Belum ada pesanan untuk filter ini.</p>';
+        return;
+      }
+
+      el.innerHTML = rows.map(function (o) {
+        const proofUrl = safeUrl(o.linkBukti);
+        const waLink = normalizeWaForLink(o.whatsapp);
+        const optsHtml = VALID_ORDER_STATUS.map(function (st) {
+          return '<option value="' + esc(st) + '"' + (o.status === st ? ' selected' : '') + '>' + esc(st) + '</option>';
+        }).join('');
+
+        return (
+          '<article class="order-card" data-order-id="' + esc(o.idTransaksi) + '">' +
+            '<div class="order-card-head">' +
+              '<strong>' + esc(o.idTransaksi) + ' — ' + esc(o.nama) + '</strong>' +
+              '<span class="badge-status">' + esc(o.status) + '</span>' +
+            '</div>' +
+            '<div class="order-card-meta">' +
+              '<span>Waktu: ' + esc(o.waktu) + ' • WA: ' + esc(o.whatsapp) + '</span>' +
+              '<span>Produk: ' + esc(o.produk) + ' (' + esc(o.qty) + 'x) • Total: <strong>' + esc(rupiah(o.totalHarga)) + '</strong></span>' +
+              '<span>Metode: ' + esc(o.metodeBayar) + ' • Layanan: ' + esc(o.layanan) + '</span>' +
+              '<span>Alamat/Ket: ' + esc(o.alamat) + '</span>' +
+            '</div>' +
+            '<div class="order-card-actions">' +
+              (proofUrl ? '<a class="btn-admin" style="padding:6px 10px;font-size:0.78rem;text-decoration:none" href="' + esc(proofUrl) + '" target="_blank" rel="noopener noreferrer">Lihat Bukti</a>' : '') +
+              (waLink ? '<a class="btn-admin" style="padding:6px 10px;font-size:0.78rem;text-decoration:none" href="https://wa.me/' + esc(waLink) + '" target="_blank" rel="noopener noreferrer">Chat WA</a>' : '') +
+              '<select data-status-select="' + esc(o.idTransaksi) + '" aria-label="Status pesanan ' + esc(o.idTransaksi) + '">' + optsHtml + '</select>' +
+              '<button type="button" class="btn-nav" style="padding:6px 12px;font-size:0.78rem" data-update-order="' + esc(o.idTransaksi) + '">Simpan Status</button>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join('');
+    }
+
+    async function handleUpdateOrderStatus(idTrx, btnEl) {
+      const sel = document.querySelector('[data-status-select="' + CSS.escape(idTrx) + '"]');
+      if (!sel) return;
+      const statusBaru = sel.value;
+      const token = getAdminToken();
+
+      hideAlert('adminOrdersAlert');
+      btnEl.disabled = true;
+      btnEl.textContent = 'Menyimpan...';
+
+      try {
+        const res = await apiPost({
+          action: 'updateOrderStatus',
+          sessionToken: token,
+          idTransaksi: idTrx,
+          status: statusBaru
+        }, 12000);
+
+        if (res.code === 'UNAUTHORIZED') {
+          forceLockAdmin(res.message);
+          return;
+        }
+        if (res.status === 'success') {
+          const target = adminOrders.find(function (o) { return o.idTransaksi === idTrx; });
+          if (target) target.status = statusBaru;
+          showAlert('adminOrdersAlert', 'Status ' + idTrx + ' diperbarui menjadi "' + statusBaru + '".', 'ok');
+          renderAdminOrders();
+        } else {
+          showAlert('adminOrdersAlert', res.message || 'Gagal memperbarui status.', 'err');
+        }
+      } catch (e) {
+        showAlert('adminOrdersAlert', e.message || 'Gagal terhubung ke server.', 'err');
+      } finally {
+        btnEl.disabled = false;
+        btnEl.textContent = 'Simpan Status';
+      }
+    }
+
+    // ---------- Event Listeners & Event Delegation ----------
+    document.getElementById('btnSyncCatalog').addEventListener('click', muatKatalogDariDB);
+
+    document.getElementById('catalogFilters').addEventListener('click', function (e) {
+      const btn = e.target.closest('[data-filter]');
+      if (!btn) return;
+      activeCategoryFilter = btn.dataset.filter;
+      document.querySelectorAll('#catalogFilters .pill-btn').forEach(function (p) {
+        p.classList.toggle('active', p === btn);
+      });
+      renderCatalog();
+    });
+
+    document.getElementById('catalogSearch').addEventListener('input', function (e) {
+      searchKeyword = e.target.value.trim();
+      renderCatalog();
+    });
+
+    document.getElementById('catalogGrid').addEventListener('click', function (e) {
+      const btn = e.target.closest('[data-card-action]');
+      if (!btn) return;
+      const act = btn.dataset.cardAction;
+      if (act === 'order') {
+        pilihProdukByKode(btn.dataset.kode);
+      } else {
+        document.getElementById('orderSuccessBox').style.display = 'none';
+        document.getElementById('orderForm').style.display = 'block';
+        pilihTab(act === 'desain' ? 'Desain Baru' : 'Aplikasi Custom');
+        document.getElementById('pesan').scrollIntoView({ behavior: 'smooth' });
       }
     });
 
+    document.getElementById('pembayaran').addEventListener('click', async function (e) {
+      const btn = e.target.closest('[data-copy]');
+      if (!btn) return;
+      const ok = await copyText(btn.dataset.copy);
+      const orig = btn.textContent;
+      btn.textContent = ok ? 'Tersalin ✓' : 'Gagal Salin';
+      setTimeout(function () { btn.textContent = orig; }, 1500);
+    });
+
+    document.getElementById('orderTabs').addEventListener('click', function (e) {
+      const btn = e.target.closest('[data-tab]');
+      if (!btn) return;
+      pilihTab(btn.dataset.tab);
+    });
+
+    document.getElementById('produk').addEventListener('change', function () {
+      document.getElementById('formatProduk').dataset.userChanged = '';
+      syncFormatBySelectedProduct();
+      hitungTotal();
+    });
+
+    document.getElementById('formatProduk').addEventListener('change', function (e) {
+      e.target.dataset.userChanged = '1';
+      updateAlamatRequirement();
+    });
+
+    document.getElementById('qty').addEventListener('input', hitungTotal);
+    document.getElementById('qty').addEventListener('change', function (e) {
+      const n = Number(e.target.value);
+      e.target.value = (isFinite(n) && n >= 1) ? Math.min(999, Math.floor(n)) : 1;
+      hitungTotal();
+    });
+
+    document.getElementById('buktiFile').addEventListener('change', async function (e) {
+      hideAlert('orderAlert');
+      const f = e.target.files && e.target.files[0];
+      if (!f) {
+        resetFileBukti();
+        return;
+      }
+      if (ALLOWED_IMAGE_TYPES.indexOf(f.type) === -1) {
+        resetFileBukti();
+        showAlert('orderAlert', 'Format file tidak didukung. Gunakan foto JPG, PNG, atau WebP.', 'err');
+        return;
+      }
+      if (f.size > MAX_RAW_FILE_BYTES) {
+        resetFileBukti();
+        showAlert('orderAlert', 'Ukuran foto melebihi 5 MB. Pilih foto yang lebih kecil.', 'err');
+        return;
+      }
+
+      document.getElementById('uploadLabel').textContent = 'Mengoptimalkan foto...';
+      try {
+        const compressed = await compressImageToJpeg(f);
+        fileBase64 = compressed.dataUrl;
+        fileNama = f.name;
+        fileMime = 'image/jpeg';
+
+        const img = document.getElementById('previewImg');
+        img.src = fileBase64;
+        img.style.display = 'inline-block';
+        document.getElementById('uploadLabel').textContent = 'Terpilih: ' + f.name;
+        document.getElementById('fileInfo').textContent = 'Ukuran kirim: ~' + Math.max(1, Math.round(compressed.approxBytes / 1024)) + ' KB';
+        document.getElementById('fileActions').style.display = 'flex';
+      } catch (err) {
+        resetFileBukti();
+        showAlert('orderAlert', err.message || 'Gagal memproses foto bukti transfer.', 'err');
+      }
+    });
+
+    document.getElementById('btnClearFile').addEventListener('click', resetFileBukti);
+    document.getElementById('orderForm').addEventListener('submit', handleOrderSubmit);
+
+    document.getElementById('btnCopyWaMsg').addEventListener('click', async function (e) {
+      const btn = e.currentTarget;
+      const ok = await copyText(lastWaMessage);
+      const orig = btn.textContent;
+      btn.textContent = ok ? 'Pesan Tersalin ✓' : 'Gagal Salin';
+      setTimeout(function () { btn.textContent = orig; }, 1500);
+    });
+
+    document.getElementById('btnNewOrder').addEventListener('click', function () {
+      document.getElementById('orderSuccessBox').style.display = 'none';
+      document.getElementById('orderForm').style.display = 'block';
+    });
+
+    // Admin events
+    document.getElementById('btnOpenAdmin').addEventListener('click', bukaAdminFlow);
+    document.getElementById('btnCloseAdmin').addEventListener('click', logoutAdmin);
+    document.getElementById('btnPinCancel').addEventListener('click', tutupModalPin);
+    document.getElementById('btnPinSubmit').addEventListener('click', verifikasiPinServer);
+    document.getElementById('pinInput').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') verifikasiPinServer();
+    });
+
+    document.getElementById('pinModal').addEventListener('click', function (e) {
+      if (e.target === e.currentTarget) tutupModalPin();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      const modal = document.getElementById('pinModal');
+      if (!modal.classList.contains('show')) return;
+      if (e.key === 'Escape') {
+        tutupModalPin();
+        return;
+      }
+      if (e.key === 'Tab') {
+        const focusables = modal.querySelectorAll('input, button');
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    document.querySelectorAll('[data-admin-tab]').forEach(function (btn) {
+      btn.addEventListener('click', function () { switchAdminTab(btn.dataset.adminTab); });
+    });
+
+    document.getElementById('catalogForm').addEventListener('submit', handleSaveCatalog);
+    document.getElementById('btnCancelEdit').addEventListener('click', function () {
+      resetCatForm();
+      hideAlert('adminAlert');
+    });
+
+    document.getElementById('adminList').addEventListener('click', function (e) {
+      const editBtn = e.target.closest('[data-admin-edit]');
+      if (editBtn) {
+        startEditItem(editBtn.dataset.adminEdit);
+        return;
+      }
+      const delBtn = e.target.closest('[data-admin-del]');
+      if (delBtn) {
+        handleDeleteCatalog(delBtn.dataset.adminDel, delBtn);
+      }
+    });
+
+    document.getElementById('btnRefreshOrders').addEventListener('click', muatPesananAdmin);
+    document.getElementById('adminOrderFilter').addEventListener('change', renderAdminOrders);
+    document.getElementById('adminOrdersList').addEventListener('click', function (e) {
+      const updBtn = e.target.closest('[data-update-order]');
+      if (updBtn) {
+        handleUpdateOrderStatus(updBtn.dataset.updateOrder, updBtn);
+      }
+    });
+
+    // Inisialisasi
+    updateAlamatRequirement();
     muatKatalogDariDB();
   </script>
 </body>
